@@ -1,843 +1,1214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pratheepan - AI/ML Engineer Portfolio</title>
-    <style>
-        /* --- General Reset and Typography --- */
-        :root {
-            --color-primary: #2c3e50; /* Dark Slate/Blue */
-            --color-secondary: #3498db; /* Bright Blue Accent */
-            --color-text: #333333;
-            --color-background-light: #f9f9f9;
-            --color-background-white: #ffffff;
-            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-family);
-            line-height: 1.6;
-            color: var(--color-text);
-            background-color: var(--color-background-white);
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        section {
-            padding: 80px 0;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            color: var(--color-primary);
-            text-align: center;
-            margin-bottom: 50px;
-            font-weight: 700;
-        }
-
-        /* --- Header and Navigation --- */
-        header {
-            background-color: var(--color-background-white);
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-primary);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-        }
-
-        .nav-links a {
-            color: var(--color-text);
-            text-decoration: none;
-            padding: 10px 15px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-secondary);
-        }
-
-        /* Mobile Menu Toggle (Hidden on Desktop) */
-        .menu-toggle {
-            display: none;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--color-primary);
-        }
-
-        /* --- Hero Section --- */
-        #home {
-            background-color: var(--color-background-white);
-            padding: 100px 0;
-            text-align: center;
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-content {
-            max-width: 800px;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 10px;
-            color: var(--color-primary);
-        }
-
-        .hero-content h3 {
-            font-size: 1.8rem;
-            color: var(--color-secondary);
-            margin-bottom: 20px;
-            font-weight: 400;
-        }
-
-        .tagline {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-buttons a {
-            display: inline-block;
-            text-decoration: none;
-            padding: 12px 25px;
-            margin: 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .btn-primary {
-            background-color: var(--color-secondary);
-            color: white;
-            border: 2px solid var(--color-secondary);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--color-primary);
-            border: 2px solid var(--color-primary);
-        }
-
-        .cta-buttons a:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-primary:hover {
-            background-color: #2980b9;
-            border-color: #2980b9;
-        }
-
-        /* --- General Section Styling (About Me, Other) --- */
-        #about, #awards {
-            background-color: var(--color-background-light);
-        }
-
-        .text-block {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: left;
-            font-size: 1.1rem;
-        }
-        .text-block p {
-            margin-bottom: 20px;
-        }
-
-        /* --- Skills Section --- */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .skill-category {
-            background: var(--color-background-white);
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-        }
-
-        .skill-category h3 {
-            color: var(--color-primary);
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--color-secondary);
-            display: inline-block;
-            padding-bottom: 5px;
-        }
-
-        .skill-category ul {
-            list-style: none;
-        }
-
-        .skill-category li {
-            padding: 5px 0;
-            border-bottom: 1px dotted #ccc;
-            font-size: 1rem;
-        }
-        .skill-category li:last-child {
-            border-bottom: none;
-        }
-
-        /* --- Experience Section (Timeline/Cards) --- */
-        .experience-timeline {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .experience-timeline h3 {
-            text-align: center;
-            color: var(--color-primary);
-            margin-bottom: 40px;
-            font-size: 1.8rem;
-        }
-
-        .timeline-item {
-            background: var(--color-background-white);
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            margin-bottom: 30px;
-            border-left: 5px solid var(--color-secondary);
-            transition: background-color 0.3s;
-        }
-
-        .timeline-item:hover {
-            background-color: #f0f0f5;
-        }
-
-        .timeline-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-            flex-wrap: wrap;
-        }
-
-        .timeline-header h4 {
-            font-size: 1.25rem;
-            color: var(--color-primary);
-        }
-
-        .timeline-header span {
-            font-style: italic;
-            color: #666;
-            font-size: 0.9rem;
-            margin-top: 5px;
-        }
-
-        .timeline-item ul {
-            list-style: disc;
-            margin-left: 20px;
-        }
-
-        .timeline-item li {
-            margin-bottom: 8px;
-            font-size: 1rem;
-        }
-
-        /* --- Projects & POCs Grid --- */
-        #projects, #pocs {
-            background-color: var(--color-background-light);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background: var(--color-background-white);
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
-            border-top: 4px solid var(--color-secondary);
-            transition: box-shadow 0.3s, transform 0.3s;
-        }
-        .project-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-card h4 {
-            color: var(--color-primary);
-            font-size: 1.3rem;
-            margin-bottom: 10px;
-        }
-
-        .project-card p {
-            font-size: 0.95rem;
-            color: #555;
-            margin-bottom: 10px;
-        }
-
-        .project-card .tech-stack {
-            font-size: 0.85rem;
-            color: var(--color-secondary);
-            font-weight: 600;
-            margin-top: 10px;
-        }
-
-        /* --- Awards and Contributions --- */
-        #awards {
-            text-align: center;
-        }
-
-        .awards-list, .contributions-list {
-            max-width: 800px;
-            margin: 20px auto 40px auto;
-            list-style: none;
-            padding: 0;
-        }
-
-        .awards-list li {
-            background: var(--color-background-white);
-            padding: 20px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            font-size: 1.1rem;
-            border-left: 4px solid #f39c12; /* Gold accent */
-        }
-        .awards-list li strong {
-            color: var(--color-primary);
-        }
-
-        .contributions-list {
-            list-style: disc;
-            text-align: left;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 20px;
-        }
-        .contributions-list li {
-            margin-bottom: 10px;
-            font-size: 1.1rem;
-        }
-
-        /* --- Contact Section --- */
-        #contact {
-            background-color: var(--color-primary);
-            color: var(--color-background-white);
-            padding: 60px 0;
-            text-align: center;
-        }
-
-        #contact h2 {
-            color: var(--color-background-white);
-        }
-
-        .contact-info a {
-            color: var(--color-secondary);
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 1.1rem;
-            transition: color 0.3s;
-        }
-
-        .contact-info a:hover {
-            color: #a4c6f5;
-        }
-
-        .contact-form {
-            max-width: 500px;
-            margin: 40px auto 0 auto;
-            text-align: left;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-        }
-
-        .contact-form label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-
-        .contact-form input,
-        .contact-form textarea {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-            background: rgba(255, 255, 255, 0.95);
-            color: var(--color-text);
-        }
-        .contact-form input:focus, .contact-form textarea:focus {
-            outline: 2px solid var(--color-secondary);
-        }
-
-        .contact-form button {
-            background-color: var(--color-secondary);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1.1rem;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .contact-form button:hover {
-            background-color: #2980b9;
-            transform: translateY(-1px);
-        }
-
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 20px 0;
-            font-size: 0.9rem;
-            color: #666;
-            background-color: var(--color-background-white);
-            border-top: 1px solid #eee;
-        }
-
-
-        /* --- Responsiveness (Mobile Styles) --- */
-        @media (max-width: 768px) {
-            h2 {
-                font-size: 2rem;
-            }
-            #home {
-                padding: 80px 0 60px 0;
-            }
-            .hero-content h1 {
-                font-size: 2.5rem;
-            }
-            .hero-content h3 {
-                font-size: 1.4rem;
-            }
-            .tagline {
-                font-size: 1rem;
-            }
-
-            /* Mobile Navigation */
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                background-color: var(--color-background-white);
-                position: absolute;
-                top: 60px; /* Adjust based on header height */
-                left: 0;
-                padding: 10px 0;
-                box-shadow: 0 4px 4px rgba(0, 0, 0, 0.05);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-links li {
-                text-align: center;
-                border-top: 1px solid #eee;
-            }
-            .nav-links li:first-child {
-                border-top: none;
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 15px;
-            }
-
-            .cta-buttons a {
-                display: block;
-                width: 80%;
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratheepan | AI/ML Engineer — Agentic AI & Enterprise Frameworks</title>
+  <meta name="description" content="Portfolio of Pratheepan, an AI/ML Engineer specializing in Agentic AI, Generative AI, Enterprise AI Framework Development (AutoX ADK), scalable AI microservices, and Computer Vision." />
+  <meta name="keywords" content="AI Engineer, ML Engineer, Agentic AI, Generative AI, Enterprise AI Framework, AutoX ADK, Computer Vision, FastAPI, Python, LangChain, RAG, Puducherry" />
+  <meta property="og:title" content="Pratheepan | AI/ML Engineer" />
+  <meta property="og:description" content="Building intelligent systems, reusable AI frameworks, and production-grade AI solutions." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            obsidian: '#060911',
+            slateDeep: '#0B101D',
+            cardDark: '#101626',
+            borderDark: 'rgba(148, 163, 184, 0.14)',
+            accentCyan: '#22D3EE',
+            accentBlue: '#3B82F6',
+            accentViolet: '#8B5CF6'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Subtle grid background inspired by Linear/Vercel */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+
+    /* Glassmorphism utility */
+    .glass-panel {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    /* Active nav link indicator */
+    .nav-link.active {
+      color: #22D3EE;
+    }
+    html:not(.dark) .nav-link.active {
+      color: #2563EB;
+    }
+
+    /* Modal animation */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-content {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+
+    /* Hide scrollbar for horizontal pill lists on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased selection:bg-cyan-500/20 selection:text-cyan-400 transition-colors duration-300">
 
-    <!-- Sticky Navigation Bar -->
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#home" class="logo">AI/ML</a>
-                <div class="menu-toggle" id="mobile-menu">☰</div>
-                <ul class="nav-links" id="nav-list">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#client-projects">Client Projects</a></li>
-                    <li><a href="#internal-projects">Internal Projects</a></li>
-                    <li><a href="#pocs">POCs</a></li>
-                    <li><a href="#awards">Awards</a></li>
-                  
-                </ul>
-            </nav>
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-obsidian/80 glass-panel transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo / Brand -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-md shadow-blue-500/20">
+            P
+          </div>
+          <span class="font-semibold tracking-tight text-slate-900 dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 transition-colors">
+            Pratheepan
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#home" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Home</a>
+          <a href="#about" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">About</a>
+          <a href="#experience" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Experience</a>
+          <a href="#projects" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Featured Projects</a>
+          <a href="#expertise" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Technical Expertise</a>
+          <a href="#innovation" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Innovation &amp; POCs</a>
+          <a href="#leadership" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Leadership</a>
+          <a href="#awards" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Certifications &amp; Awards</a>
+          <a href="#contact" class="nav-link px-3 py-2 rounded-lg hover:text-slate-900 dark:hover:text-white transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-colors">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" class="xl:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-300">
+            <svg id="menu-open-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-close-icon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
-    </header>
+      </div>
+    </div>
 
-    <!-- 1. HERO SECTION -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <p style="color: #666; margin-bottom: 5px;">Hello, I'm</p>
-            <h1>Pratheepan</h1>
-            <h3>AI/ML Engineer | Generative AI & Computer Vision</h3>
-            <p class="tagline">AI/ML engineer building practical GenAI, computer vision and automation solutions for real-world clients.</p>
-            <div class="cta-buttons">
-                <a 
-                  href="https://drive.google.com/uc?export=download&id=1R4XmxIHXaEkFg_cVvFa9Z3tU99owpHHj"
-                  class="btn-primary"
-                  download
-                >
-                    Download Resume
-                </a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-obsidian/95 glass-panel">
+      <div class="px-4 py-3 space-y-1 text-sm font-medium">
+        <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Home</a>
+        <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">About</a>
+        <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Experience</a>
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Featured Projects</a>
+        <a href="#expertise" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Technical Expertise</a>
+        <a href="#innovation" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Innovation &amp; POCs</a>
+        <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Leadership</a>
+        <a href="#awards" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Certifications &amp; Awards</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800/70">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 overflow-hidden bg-grid-pattern">
+      <!-- Subtle ambient glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-gradient-to-r from-cyan-500/15 via-blue-600/15 to-violet-600/15 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+              <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
+              Enterprise Minds Inc. &bull; Puducherry, India
             </div>
-            
+
+            <div class="space-y-3">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+                Pratheepan Bernier C
+              </h1>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 bg-clip-text text-transparent">
+                AI/ML Engineer | Agentic AI &amp; Enterprise AI Framework Development
+              </h2>
+            </div>
+
+            <p class="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-200 max-w-3xl leading-relaxed">
+              Building intelligent systems, reusable AI frameworks, and production-grade AI solutions that solve real-world enterprise challenges.
+            </p>
+
+            <p class="text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              I specialize in designing and developing enterprise Agentic AI frameworks, Generative AI applications, scalable AI microservices, and computer vision solutions. My experience spans research, architecture, development, integration, deployment, and technical ownership.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-lg shadow-blue-600/20 transition-all">
+                Explore My Work
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="https://flowcv.com/resume/1ku449lta7ad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-cardDark text-slate-800 dark:text-slate-200 hover:border-cyan-500/60 transition-all">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download Resume
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm border border-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800/70 transition-all">
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Card (Abstract AI Infrastructure / Profile Placeholder) -->
+          <div class="lg:col-span-4">
+            <div class="relative rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-cardDark/90 p-5 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+              <div class="flex items-center gap-4 mb-5 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <img
+                  src="https://media.licdn.com/dms/image/v2/D5603AQHfOajWNndtDQ/profile-displayphoto-scale_200_200/B56ZlXV8kFJsAY-/0/1758106996655?e=2147483647&v=beta&t=-kYqip0twdva-aOMZPvHYh5Hu0hEvR6cLWp6V2ik1M4"
+                  onerror="this.onerror=null;this.src='https://placehold.co/96x96/0f172a/22d3ee?text=P';"
+                  alt="Pratheepan profile portrait placeholder"
+                  class="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-slate-700 bg-slate-900"
+                />
+                <div>
+                  <p class="font-semibold text-slate-900 dark:text-white">Pratheepan</p>
+                  <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400">AI/ML Engineer</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Joined Nov 28, 2023</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-xs font-mono">
+                <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                  <span class="text-slate-500 dark:text-slate-400">Primary Focus</span>
+                  <span class="text-slate-900 dark:text-slate-100 font-medium">Agentic AI Frameworks</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                  <span class="text-slate-500 dark:text-slate-400">Flagship Platform</span>
+                  <span class="text-cyan-600 dark:text-cyan-400 font-medium">AutoX 2.0 / ADK</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                  <span class="text-slate-500 dark:text-slate-400">Official Role</span>
+                  <span class="text-slate-900 dark:text-slate-100 font-medium">Jr. Software Eng &ndash; AI/ML</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800">
+                  <span class="text-slate-500 dark:text-slate-400">Direction</span>
+                  <span class="text-violet-600 dark:text-violet-400 font-medium">Senior / AI Architect</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Compact Professional Achievements Grid -->
+        <div class="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800/80">
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cardDark/70">
+              <div class="text-2xl font-bold text-slate-900 dark:text-white">~3 Years</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Professional Experience</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cardDark/70">
+              <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400">3</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Critical AI Repositories Owned</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cardDark/70">
+              <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">~95%</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">On-Time Delivery (Latest Appraisal)</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cardDark/70">
+              <div class="text-2xl font-bold text-violet-600 dark:text-violet-400">10+</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Technical Interviews Conducted</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cardDark/70">
+              <div class="text-2xl font-bold text-slate-900 dark:text-white">2</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Organizational Awards</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-cardDark/70">
+              <div class="text-2xl font-bold text-slate-900 dark:text-white">Multiple</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Production &amp; Enterprise Projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. ABOUT ME SECTION -->
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <div class="text-block">
-                <p>I am a Junior Software Engineer specializing in Artificial Intelligence and Machine Learning at Enterprise Minds Inc., where I've spent the last two years rapidly transitioning from a trainee to a pivotal engineering role.</p>
+    <!-- ABOUT ME -->
+    <section id="about" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 space-y-3">
+            <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">01 / About Me</span>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">From AI Applications to Enterprise Infrastructure</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Translating complex business requirements and emerging AI research into reliable, reusable, production-oriented solutions.
+            </p>
+          </div>
 
-                <p>My journey began in November 2023 as a Trainee AI/ML Engineer, involving intensive learning across modern AI stacks, including prompt engineering, RAG, LangChain, PyTorch, YOLO, OpenCV, and FastAPI. This foundational work quickly led to my promotion to Junior Software Engineer (AI/ML). I thrive on taking ownership, often stepping beyond typical junior expectations to handle end-to-end engineering tasks, client-facing demonstrations, and critical solution design across Generative AI, computer vision, language translation, and test automation domains.</p>
+          <div class="lg:col-span-8 space-y-6 text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p>
+              I joined <strong class="text-slate-900 dark:text-white">Enterprise Minds Inc.</strong> on November 28, 2023, as a Trainee AI/ML Engineer and progressed into a Junior Software Engineer role specializing in AI/ML. My professional journey has evolved from developing AI-powered applications and computer vision solutions to researching, designing, and developing enterprise AI frameworks and independently managing interconnected AI microservices.
+            </p>
+            <p>
+              My recent work focuses on developing a custom enterprise <strong class="text-slate-900 dark:text-white">Agent Development Kit (AutoX ADK)</strong>, enabling organizations to build, configure, govern, deploy, and execute AI agents. I combine strong research capabilities with practical engineering expertise, independent ownership, cross-functional collaboration, and a continuous learning mindset.
+            </p>
 
-                <p>I am driven by the challenge of translating complex AI concepts into practical, high-impact solutions that deliver measurable value to clients.</p>
+            <!-- Domain Pills -->
+            <div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white mb-3">Domains of Experience</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Agentic AI</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Generative AI</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Large Language Models</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Enterprise AI Framework Development</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Computer Vision</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Intelligent Document Processing</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">AI-powered Translation</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Retrieval-Augmented Generation</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">AI Governance &amp; Security</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Intelligent Automation</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">Backend Engineering</span>
+                <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-cardDark border border-slate-200 dark:border-slate-800">AI Infrastructure &amp; Deployment</span>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- 3. SKILLS SECTION -->
-    <section id="skills" style="background-color: var(--color-background-white);">
-        <div class="container">
-            <h2>Core Competencies</h2>
-            <div class="skills-grid">
-                <!-- Technical Skills -->
-                <div class="skill-category">
-                    <h3>Technical Skills</h3>
-                    <ul>
-                        <li>Programming: Python</li>
-                        <li>AI / ML: PyTorch, YOLO, OpenCV, RAG, LangChain</li>
-                        <li>Generative AI: LLMs, prompt engineering, AI agents, RAG pipelines</li>
-                        <li>Backend / APIs: FastAPI</li>
-                        <li>Data: Data exploration, basic forecasting & prediction models</li>
-                        <li>Tools & Others: Streamlit, Flutter (for CV POCs), version control, experimentation and deployment exploration</li>
-                    </ul>
-                </div>
-
-                <!-- Domain / Functional Skills -->
-                <div class="skill-category">
-                    <h3>Domain / Functional Skills</h3>
-                    <ul>
-                        <li>Computer Vision: Object detection, image classification, pose estimation, drowsiness/happiness detection, defect classification, vehicle tracking</li>
-                        <li>GenAI Solutions: Chatbots, test automation, NL2SQL, AI interview automation, workflow automation, translation systems</li>
-                        <li>Client Interaction: Weekly demos, requirement discussions, incorporating feedback quickly</li>
-                    </ul>
-                </div>
-
-                <!-- Soft Skills -->
-                <div class="skill-category">
-                    <h3>Soft Skills</h3>
-                    <ul>
-                        <li>Ownership & Accountability</li>
-                        <li>Client Communication and Presentation</li>
-                        <li>Cross-functional Collaboration</li>
-                        <li>Fast Learning and Adaptability</li>
-                        <li>Mentoring Trainees (L1 interviews and guidance)</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- PROFESSIONAL EXPERIENCE TIMELINE -->
+    <section id="experience" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slateDeep/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">02 / Experience</span>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Professional Experience</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">Enterprise Minds Inc. &bull; November 2023 &ndash; Present</p>
         </div>
+
+        <!-- Vertical Timeline -->
+        <div class="relative border-l border-slate-300 dark:border-slate-700 ml-3 sm:ml-6 space-y-12 pl-6 sm:pl-10">
+          <!-- Role 1: Current -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-100 dark:ring-slateDeep"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6 sm:p-8 shadow-sm">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <span class="inline-block px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 mb-2">Current Official Designation</span>
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">Junior Software Engineer &ndash; AI/ML</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400">Enterprise Minds Inc.</p>
+                </div>
+                <span class="text-sm font-mono text-slate-500 dark:text-slate-400">November 2024 &ndash; Present</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">
+                <li>Developed production-oriented AI applications and enterprise AI solutions.</li>
+                <li>Progressed from application-level AI development to AI framework engineering.</li>
+                <li>Assumed independent ownership of multiple critical AI microservices.</li>
+                <li>Contributed to architectural research, implementation, integration, testing, deployment, and maintenance.</li>
+                <li>Collaborated with architects, technical leads, frontend, backend, QA, and DevOps teams.</li>
+                <li>Conducted technical interviews for experienced AI/ML engineering candidates.</li>
+                <li>Demonstrated leadership and engineering ownership beyond conventional junior-level responsibilities.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Role 2: Trainee -->
+          <div class="relative">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-slate-100 dark:ring-slateDeep"></span>
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6 sm:p-8 shadow-sm">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">Trainee Software Engineer &ndash; AI/ML</h3>
+                  <p class="text-sm text-slate-600 dark:text-slate-400">Enterprise Minds Inc.</p>
+                </div>
+                <span class="text-sm font-mono text-slate-500 dark:text-slate-400">November 2023 &ndash; November 2024</span>
+              </div>
+              <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside">
+                <li>Completed foundational training in Machine Learning, Generative AI, Prompt Engineering, LangChain, RAG, PyTorch, and Computer Vision.</li>
+                <li>Worked under experienced technical mentors.</li>
+                <li>Contributed to client projects, internal AI products, and technical POCs.</li>
+                <li>Developed expertise in Python, FastAPI, YOLO, OpenCV, and AI application development.</li>
+                <li>Gained experience in client-facing technical demonstrations and independent solution development.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Career Evolution Diagram -->
+        <div class="mt-16 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Functional Career Evolution</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400 italic">*Functional areas of experience, not separate official job titles</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium">
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">AI/ML Trainee</span>
+            <span class="text-cyan-500">&rarr;</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">AI Application Developer</span>
+            <span class="text-cyan-500">&rarr;</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Computer Vision Engineer</span>
+            <span class="text-cyan-500">&rarr;</span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Generative AI Engineer</span>
+            <span class="text-cyan-500">&rarr;</span>
+            <span class="px-3.5 py-2 rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30">Agentic AI Framework Engineer</span>
+            <span class="text-cyan-500">&rarr;</span>
+            <span class="px-3.5 py-2 rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">Enterprise AI Microservice Owner</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 4. EXPERIENCE SECTION -->
-    <section id="experience" style="background-color: var(--color-background-light);">
-        <div class="container experience-timeline">
-            <h2>Professional Experience & Client Projects</h2>
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>Junior Software Engineer – AI/ML</h4>
-                    <span>Nov 2024 – Present</span>
-                </div>
-                <p style="margin-bottom: 5px;"><strong>Enterprise Minds Inc.</strong></p>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>Trainee AI/ML Engineer</h4>
-                    <span>Nov 2023 – Nov 2024</span>
-                </div>
-                <p style="margin-bottom: 5px;"><strong>Enterprise Minds Inc.</strong></p>
-            </div>
-
-            <h3 id="client-projects" style="margin-top: 60px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
-                Key Client Projects
-            </h3>
-            
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>TASC – Language Translation Platform (GenAI)</h4>
-                </div>
-                <ul>
-                    <li>Role: AI Engineer working with Sateesh Kumar Pillutla(Lead Architect).</li>
-                    <li>Built GenAI-based translation for multiple document formats (PPTX, DOCX, PDF, etc.).</li>
-                    <li>Tech stack: FastAPI, LangChain, LLM models.</li>
-                    <li><strong>Impact:</strong> Project went live for Phase 1 and received strong appreciation from client and Enterprise Minds leadership. Continues as an active, live project.</li>
-                </ul>
-            </div>
-
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>EFS-FMPro – Data Science & Forecasting</h4>
-                </div>
-                <ul>
-                    <li>Role: Data Scientist under guidance of Dinesh (Senior Engineering Manager).</li>
-                    <li>Performed data exploration and contributed to data-driven decisions for the team.</li>
-                    <li>Assisting in the development of forecasting and prediction models and analytics.</li>
-                </ul>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>ZIGNAL – Computer Vision Solution</h4>
-                </div>
-                <ul>
-                    <li>Acted as the sole AI/ML engineer for more than 6 months under the guidance of Dr.Zeyad (Data Science Manager).</li>
-                    <li>Focused heavily on computer vision using Python, YOLO, OpenCV, PyTorch and FastAPI.</li>
-                    <li>Delivered weekly late-night client demos with the Project Manager, showcasing a high degree of ownership and commitment.</li>
-                    <li>Took full responsibility for image processing pipelines and solution iterations.</li>
-                </ul>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>Sutherland – Test Automation using GenAI</h4>
-                </div>
-                <ul>
-                    <li>Worked for ~3 months on Generative AI-driven test automation aimed at improving QA productivity.</li>
-                    <li>Core stack involved LangChain, Python, and FastAPI.</li>
-                </ul>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>Kinectify – Generative AI Workflows</h4>
-                </div>
-                <ul>
-                    <li>Supported prompt engineering and FastAPI backend development.</li>
-                    <li>Collaborated closely with senior data scientist (Sunny) to gain strong domain understanding and work on generative AI workflows.</li>
-                </ul>
-            </div>
-
-            
-
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <h4>TVS (3D Computer Vision Exploration)</h4>
-                </div>
-                <ul>
-                    <li>Learned and explored complex 3D computer vision concepts, carrying valuable knowledge forward.</li>
-                    <li>*Note: Project was dropped due to external reasons.*</li>
-                </ul>
-            </div>
+    <!-- FEATURED PROJECTS -->
+    <section id="projects" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">03 / Featured Projects</span>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Flagship Enterprise AI &amp; Production Systems</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">
+            Prioritized by architectural depth, independent engineering ownership, and production impact.
+          </p>
         </div>
+
+        <!-- FLAGSHIP: AutoX 2.0 -->
+        <article class="rounded-3xl border border-cyan-500/30 bg-white dark:bg-cardDark p-6 sm:p-10 shadow-xl shadow-cyan-500/5 mb-12">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">Flagship Project</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">April/May 2026 &ndash; Present</span>
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">AutoX 2.0 &ndash; Enterprise Agentic AI Platform</h3>
+              <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mt-1">Role: AI/ML Engineer &ndash; AI Framework Development &amp; Microservice Ownership</p>
+            </div>
+          </div>
+
+          <p class="text-slate-700 dark:text-slate-300 leading-relaxed max-w-4xl mb-8">
+            AutoX 2.0 is an enterprise AI platform enabling organizations to build, configure, deploy, govern, and execute intelligent AI agents. I played a key role in researching, designing, and developing the organization's custom Agent Development Kit (AutoX ADK) from scratch. Beginning as an R&amp;D effort evaluating existing AI frameworks and SDKs, the resulting framework became a foundational component of AutoX 2.0 supporting reusable AI capabilities and enterprise client implementations, including capabilities being migrated to the Paramount client environment.
+          </p>
+
+          <!-- 3 Critical Repositories Cards -->
+          <div class="mb-10">
+            <h4 class="text-sm font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Three Critical Repositories (Independent Ownership)</h4>
+            <div class="grid md:grid-cols-3 gap-5">
+              <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60">
+                <div class="flex items-center justify-between mb-3">
+                  <h5 class="font-bold text-slate-900 dark:text-white">AutoX ADK</h5>
+                  <span class="text-xs font-mono text-cyan-600 dark:text-cyan-400">Core Framework</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Agent orchestration, configuration, tool calling, structured I/O, memory &amp; context management, reflection agents, AI governance, guardrails, extensibility, and reusable AI components.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60">
+                <div class="flex items-center justify-between mb-3">
+                  <h5 class="font-bold text-slate-900 dark:text-white">AutoX ADK Agents</h5>
+                  <span class="text-xs font-mono text-blue-600 dark:text-blue-400">Execution Service</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Dynamic agent generation, configuration, ADK integration, lifecycle support, runtime execution, tool integration, deployment support, runtime debugging, and cross-service communication.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60">
+                <div class="flex items-center justify-between mb-3">
+                  <h5 class="font-bold text-slate-900 dark:text-white">AutoX AI Services</h5>
+                  <span class="text-xs font-mono text-violet-600 dark:text-violet-400">Shared Services</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Prompt-to-Query, Knowledge Base processing, embedding generation, retrieval workflows, structured data access, AI service integrations, shared functionality, and background processing.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conceptual Architecture Visualization -->
+          <div class="mb-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-obsidian/80 p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Conceptual Platform Architecture</h4>
+              <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Conceptual representation (not an exact production diagram)</span>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-4 items-stretch">
+              <!-- Main layered stack -->
+              <div class="lg:col-span-9 flex flex-col gap-2.5 text-center text-xs sm:text-sm font-medium">
+                <div class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200">
+                  Enterprise Applications &amp; Client Environments
+                </div>
+                <div class="text-slate-400 text-xs">&darr;</div>
+                <div class="p-3 rounded-xl border border-blue-500/30 bg-blue-500/5 text-blue-700 dark:text-blue-300">
+                  AutoX Studio / Platform
+                </div>
+                <div class="text-slate-400 text-xs">&darr;</div>
+                <div class="p-3 rounded-xl border border-cyan-500/30 bg-cyan-500/5 text-cyan-700 dark:text-cyan-300">
+                  ADK Agents &ndash; Agent Creation &amp; Runtime
+                </div>
+                <div class="text-slate-400 text-xs">&darr;</div>
+                <div class="grid sm:grid-cols-11 gap-2 items-center">
+                  <div class="sm:col-span-5 p-3 rounded-xl border border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300 font-semibold">
+                    AutoX ADK &ndash; Core AI Framework
+                  </div>
+                  <div class="sm:col-span-1 text-slate-400 text-sm">&harr;</div>
+                  <div class="sm:col-span-5 p-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-semibold">
+                    AI Services &ndash; Shared AI Capabilities
+                  </div>
+                </div>
+                <div class="text-slate-400 text-xs">&darr;</div>
+                <div class="p-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                  LLMs &bull; Tools &bull; Knowledge Bases &bull; Memory Systems &bull; Databases &amp; External Services
+                </div>
+              </div>
+
+              <!-- Cross-cutting Governance & Security bar -->
+              <div class="lg:col-span-3 rounded-xl border border-dashed border-amber-500/50 bg-amber-500/5 p-4 flex flex-col justify-center">
+                <span class="text-xs font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold mb-2">Cross-Cutting Layer</span>
+                <p class="text-sm font-bold text-slate-900 dark:text-white mb-2">Governance &amp; Security</p>
+                <ul class="text-xs text-slate-600 dark:text-slate-400 space-y-1">
+                  <li>&bull; Access Control &amp; Entitlements</li>
+                  <li>&bull; PII Redaction</li>
+                  <li>&bull; Guardrails &amp; Moderation</li>
+                  <li>&bull; Topic / Keyword Restrictions</li>
+                  <li>&bull; Encryption</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Framework Capabilities Grid -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <h5 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Core Agent Capabilities</h5>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Tool calling, agent orchestration, structured I/O, agent configuration, reflection mechanisms, runtime execution.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <h5 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Memory &amp; Context</h5>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Persistent agent memory, context management, Mem0 integration, Valkey-based memory infrastructure, context-aware execution.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <h5 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Governance &amp; Security</h5>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Access control, PII redaction, guardrails, abusive content control, topic &amp; keyword restrictions, encryption, entitlement-based tool access.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <h5 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Knowledge &amp; Retrieval</h5>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">RAG, Knowledge Base integration, document ingestion, chunking, embeddings, vector store integration, hybrid retrieval, Prompt-to-Query.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+              <h5 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">Infrastructure &amp; Deployment</h5>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Docker, Kubernetes, Jenkins, Kafka, Nginx, CI/CD coordination, container troubleshooting, service dependency management.</p>
+            </div>
+            <div class="p-4 rounded-xl border border-violet-500/30 bg-violet-500/5">
+              <h5 class="text-sm font-semibold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
+                Emerging Capabilities
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/20 text-violet-700 dark:text-violet-300">R&amp;D</span>
+              </h5>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Agent Skills &amp; Knowledge Graph integration (ongoing research / upcoming integration).</p>
+            </div>
+          </div>
+
+          <!-- Expandable Deep Dive Button -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>#AutoX-ADK</span>
+              <span>#Prompt-to-Query</span>
+              <span>#RAG</span>
+              <span>#Mem0</span>
+              <span>#Valkey</span>
+              <span>#Kafka</span>
+              <span>#LiveKit</span>
+            </div>
+            <button type="button" onclick="openProjectModal('autox')" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/20 border border-cyan-500/30 transition-colors">
+              View Technical Contributions &amp; Impact
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Secondary Featured Projects: TASC & ZIGNAL -->
+        <div class="grid lg:grid-cols-2 gap-8 mb-12">
+          <!-- TASC -->
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">Production</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI Engineer</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">TASC &ndash; AI-Powered Document Translation Engine</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                An enterprise AI-powered document translation engine that translates content while preserving document structure and formatting across PDF, DOCX, PPTX, and other formats. Collaborated closely with Architect Sateesh Kumar Pillutla as the sole contributing engineer alongside him for AI and backend development.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">FastAPI</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">LangChain</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">LLMs</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">IDP</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Phase 1 Production Rollout</span>
+              <button type="button" onclick="openProjectModal('tasc')" class="text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline">View Details &rarr;</button>
+            </div>
+          </article>
+
+          <!-- ZIGNAL -->
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/25">6+ Months</span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Sole Engineer</span>
+              </div>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">ZIGNAL &ndash; Computer Vision &amp; Image Processing</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                A client-facing computer vision project involving image processing and AI-powered visual analysis. Served as the sole engineer for more than six months, independently handling technical implementation, FastAPI backends, and weekly client-facing technical demonstrations.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">Python</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">YOLO</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">OpenCV</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">PyTorch</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">FastAPI</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Independent Ownership</span>
+              <button type="button" onclick="openProjectModal('zignal')" class="text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:underline">View Details &rarr;</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Other Client Projects -->
+        <div class="mb-12">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Other Client Projects</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Kinectify</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Supported prompt engineering and FastAPI backend development in collaboration with senior engineers, building practical Generative AI experience.</p>
+            </div>
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Sutherland &ndash; GenAI Test Automation</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Contributed (~3 months) to AI-powered test automation workflows using Python, LangChain, FastAPI, and LLM technologies.</p>
+            </div>
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h4 class="font-semibold text-slate-900 dark:text-white">TVS &ndash; 3D CV</h4>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-600 dark:text-violet-300">Research</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Explored 3D computer vision concepts, technical research, and initial experimentation (research engagement).</p>
+            </div>
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">EFS-FMPro</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Supported report generation, templates from client samples, and data exploration alongside TASC during the early appraisal period.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Internal Products and Innovation -->
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Internal Products &amp; Innovation</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Enterprise AI Chatbot</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Built with RASA NLU, ML, LangChain, and RAG (4+ months) as a reusable demonstration asset supporting multiple client demos.</p>
+            </div>
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">TalentWaze &ndash; AI Interview Autopilot</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Contributed to automated AI-driven interview capabilities alongside technical leadership; showcased at a CEO All-Hands meeting.</p>
+            </div>
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">Dev Productivity &ndash; SDLC Automation</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Explored automation of software development lifecycle activities using AI agents and Generative AI solutions.</p>
+            </div>
+            <div class="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+              <h4 class="font-semibold text-slate-900 dark:text-white mb-1">BrightChecks &ndash; AI Workflow Automation</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Developed an AI agent capable of generating workflow automation from natural language prompts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- 5. INTERNAL PROJECTS SECTION -->
-    <section id="internal-projects">
-        <div class="container">
-            <h2>Internal Product Development</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h4>TalentWaze – AI-Driven Interview Application</h4>
-                    <p>Contributed to the AI autopilot interview module which conducts automated technical interviews.</p>
-                    <p class="tech-stack">GenAI, Workflow Automation, Leadership Visibility</p>
-                    <p style="margin-top: 15px;"><strong>Highlight:</strong> Gained strong traction with leadership and was showcased in an All Hands meeting with the CEO.</p>
-                </div>
-                <div class="project-card">
-                    <h4>AI ChatBot (RASA + LangChain, RAG)</h4>
-                    <p>Built a powerful conversational chatbot using RASA NLU, ML models, and LangChain with RAG implementation.</p>
-                    <p class="tech-stack">RASA NLU, LangChain, RAG Pipelines</p>
-                    <p style="margin-top: 15px;"><strong>Highlight:</strong> Widely used as a client demo asset for over 4 months.</p>
-                </div>
-                <div class="project-card">
-                    <h4>BrightChecks – Workflow Automation AI Agent</h4>
-                    <p>Developed an AI agent using GenAI stack to dynamically generate workflow automations based on natural language prompts from users.</p>
-                    <p class="tech-stack">AI Agents, Generative AI, Workflow Automation</p>
-                </div>
-                <div class="project-card">
-                    <h4>Dev Productivity – AI for SDLC Automation</h4>
-                    <p>Worked on creating specialized AI agents to automate and streamline various parts of the Software Development Lifecycle (SDLC).</p>
-                    <p class="tech-stack">GenAI, SDLC Automation, Developer Tools</p>
-                </div>
-            </div>
+    <!-- TECHNICAL EXPERTISE -->
+    <section id="expertise" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slateDeep/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">04 / Technical Expertise</span>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Engineering Stack &amp; Capabilities</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2">Grouped by engineering domain with honest proficiency labels instead of arbitrary percentages.</p>
         </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="skills-grid">
+          <!-- Rendered dynamically via JS for cleanliness -->
+        </div>
+      </div>
     </section>
 
-    <!-- 6. POCS & DEMO ACCELERATORS SECTION -->
-    <section id="pocs" style="background-color: var(--color-background-light);">
-        <div class="container">
-            <h2>POCs & Demo Accelerators</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h4>NL2SQL Application</h4>
-                    <p>Built an application that translates natural language questions directly into executable SQL queries, enhancing data accessibility.</p>
-                    <p class="tech-stack">LangChain, GenAI, SQL Integration</p>
-                </div>
-                <div class="project-card">
-                    <h4>Adani Group – Multiple CV Use Cases</h4>
-                    <p>Rapidly developed and presented POCs for complex client needs, including parking management and airport vehicle tracking using Computer Vision.</p>
-                    <p class="tech-stack">Computer Vision, YOLO, Python</p>
-                </div>
-                <div class="project-card">
-                    <h4>Face Attendance POC (Govt. Project)</h4>
-                    <p>Built an attendance management system prototype using face recognition for a government use case.</p>
-                    <p class="tech-stack">YOLO, OpenCV, Python, Streamlit, FastAPI</p>
-                </div>
-                <div class="project-card">
-                    <h4>SRF Bearing Defect Classification</h4>
-                    <p>Applied computer vision techniques and custom model training for the classification of defects on industrial bearings.</p>
-                    <p class="tech-stack">Custom CV Models, Classification</p>
-                </div>
-                <div class="project-card">
-                    <h4>Image Classification POC</h4>
-                    <p>Developed an image classification demo accelerator using YOLO/OpenCV, featured on the Enterprise Minds AI demo platform.</p>
-                    <p class="tech-stack">YOLO, OpenCV, Image Processing</p>
-                </div>
-                <div class="project-card">
-                    <h4>Multiple Client-Specific Chatbot POCs</h4>
-                    <p>Tailored and demoed chatbot POCs for diverse clients (Forum Mall, Sun Pharma, Arabic clients), demonstrating RAG and LLM adaptability.</p>
-                    <p class="tech-stack">Chatbots, RAG, Multilingual LLMs</p>
-                </div>
-                <div class="project-card">
-                    <h4>Computer Vision Accelerators</h4>
-                    <p>Explored and prototyped advanced CV use cases: drowsiness detection, happiness detection, pose estimation, and documented deployment strategies.</p>
-                    <p class="tech-stack">CV, Real-time Analysis, Deployment Strategy</p>
-                </div>
-                <div class="project-card">
-                    <h4>Face Liveliness POC</h4>
-                    <p>Built a Liveliness detection prototype using Flutter for a critical Aadhaar office use case.</p>
-                    <p class="tech-stack">Flutter, Computer Vision</p>
-                </div>
-            </div>
+    <!-- INNOVATION & POCs -->
+    <section id="innovation" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">05 / Innovation &amp; POCs</span>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">POCs &amp; Innovation Lab</h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">Rapid prototypes and client demonstrations (distinct from production deployments).</p>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="poc-filters">
+            <button data-filter="All" class="poc-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-cyan-500 text-white transition-colors">All Projects</button>
+            <button data-filter="Agentic AI" class="poc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-cardDark text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-colors">Agentic AI</button>
+            <button data-filter="Generative AI" class="poc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-cardDark text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-colors">Generative AI</button>
+            <button data-filter="Computer Vision" class="poc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-cardDark text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-colors">Computer Vision</button>
+            <button data-filter="Intelligent Automation" class="poc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-cardDark text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-colors">Intelligent Automation</button>
+            <button data-filter="NLP" class="poc-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-cardDark text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 transition-colors">NLP</button>
+          </div>
         </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" id="poc-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
     </section>
 
-    <!-- 7. AWARDS & RECOGNITION SECTION -->
-    <section id="awards">
-        <div class="container">
-            <h2>Awards & Recognition</h2>
-            <ul class="awards-list">
-                <li>
-                    <strong>"GEM" Award – Enterprise Minds India</strong>
-                    <p>Recognized for outstanding performance, demonstrating strong ownership and leadership qualities.</p>
-                </li>
-                <li>
-                    <strong>"Key Drivers of Tomorrow" Award – Puducherry Team</strong>
-                    <p>Awarded for exhibiting leadership skills and initiative within the team structure.</p>
-                </li>
+    <!-- OWNERSHIP & LEADERSHIP -->
+    <section id="leadership" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slateDeep/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">06 / Ownership &amp; Leadership</span>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Engineering Maturity &amp; Organizational Impact</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 mb-10">
+          <!-- Recruitment -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Technical Recruitment</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
+              <li>Conducted 10+ technical interviews in the latest appraisal period.</li>
+              <li>~10 interviews for senior AI/ML engineering roles (5&ndash;8 years experience).</li>
+              <li>Assessed fundamentals, coding, GenAI, Agentic AI, and architecture.</li>
+              <li>Provided structured feedback and hiring recommendations.</li>
+              <li>Previously interviewed trainee engineering candidates.</li>
             </ul>
+          </div>
 
-            <h3 style="color: var(--color-primary); margin-top: 50px; margin-bottom: 20px;">Other Contributions</h3>
-            <ul class="contributions-list">
-                <li>Conducted Level-1 interviews for new trainees joining the company.</li>
-                <li>Actively supports knowledge sharing sessions and provides technical guidance for junior team members.</li>
-                <li>Mentored new hires, helping them successfully complete their first year at the company.</li>
+          <!-- Knowledge Sharing -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Technical Knowledge Sharing</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
+              <li>Presented an AutoX ADK technical walkthrough to leadership, including the CEO.</li>
+              <li>Conducted technical walkthroughs and demonstrations.</li>
+              <li>Shared implementation guidelines and documentation.</li>
+              <li>Provided cross-functional integration guidance and troubleshooting support.</li>
             </ul>
+          </div>
+
+          <!-- Delivery Excellence -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Ownership &amp; Delivery</h3>
+            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
+              <li>Independent ownership of three critical AI repositories.</li>
+              <li>Approximately 95% on-time delivery during the latest appraisal period.</li>
+              <li>End-to-end responsibility from research to deployment.</li>
+              <li>Proactive root cause analysis and cross-service integration.</li>
+              <li>Committed to maintainability, scalability, and reliability.</li>
+            </ul>
+          </div>
         </div>
+
+        <!-- Leadership Philosophy Quote -->
+        <blockquote class="rounded-2xl border border-cyan-500/25 bg-gradient-to-r from-cyan-500/5 via-blue-500/5 to-violet-500/5 p-6 sm:p-8">
+          <p class="text-base sm:text-lg font-medium text-slate-800 dark:text-slate-200 leading-relaxed italic">
+            "I believe technical leadership begins with ownership, accountability, knowledge sharing, and the ability to enable others. My approach is to understand the problem deeply, build practical solutions, and contribute to the success of the entire team rather than limiting myself to individual deliverables."
+          </p>
+          <footer class="mt-3 text-xs font-mono text-cyan-600 dark:text-cyan-400">&mdash; Pratheepan</footer>
+        </blockquote>
+      </div>
     </section>
 
-    
-    <!-- Footer -->
-    <footer>
-        <p>
-            © 2025 Pratheepan Bernier C |
-            <a href="mailto:pratheepanbernier1999@gmail.com">pratheepanbernier1999@gmail.com</a> |
-            +91-7448532642 |
-            <a href="https://www.linkedin.com/in/pratheepan-bernier-77a748243/" target="_blank">LinkedIn</a>
+    <!-- CERTIFICATIONS, AWARDS & CAREER ASPIRATIONS -->
+    <section id="awards" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">07 / Recognition &amp; Growth</span>
+          <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Awards, Certifications &amp; Vision</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+          <!-- GEM Award -->
+          <div class="rounded-2xl border border-amber-500/30 bg-white dark:bg-cardDark p-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">GEM Award</h3>
+            <p class="text-xs font-mono text-amber-600 dark:text-amber-400 mt-0.5 mb-3">Enterprise Minds India</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Awarded for outstanding performance, ownership, professional commitment, and leadership qualities.
+            </p>
+          </div>
+
+          <!-- Key Drivers of Tomorrow -->
+          <div class="rounded-2xl border border-blue-500/30 bg-white dark:bg-cardDark p-6">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Key Drivers of Tomorrow</h3>
+            <p class="text-xs font-mono text-blue-600 dark:text-blue-400 mt-0.5 mb-3">Enterprise Minds &ndash; Puducherry Team</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Awarded in recognition of leadership potential, initiative, and organizational contributions.
+            </p>
+          </div>
+
+          <!-- Claude Certification -->
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Claude Certification</h3>
+            <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400 mt-0.5 mb-3">Status: Completed &bull; Generative AI</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+              Completed certification focused on Claude and Generative AI.
+            </p>
+            <a href="[CERTIFICATE_URL]" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-cyan-600 dark:text-cyan-400 hover:underline">[CERTIFICATE_URL] &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Career Aspirations -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-6 sm:p-8">
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Career Direction</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-4xl mb-4">
+            My career aspiration is to progress towards <strong class="text-slate-900 dark:text-white">Senior AI/ML Engineering, Technical Leadership, and AI Solution Architecture</strong>, specializing in enterprise Agentic AI systems, reusable AI frameworks, and scalable AI architectures.
+          </p>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Enterprise-scale AI Architectures</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Innovative AI Frameworks</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Secure &amp; Governed AI Systems</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Mentoring &amp; Technical Teams</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">Research to Scalable Solutions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t border-slate-200/70 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slateDeep/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <span class="text-xs font-mono uppercase tracking-wider text-cyan-600 dark:text-cyan-400">08 / Contact</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mt-2">Let's Build Intelligent Systems</h2>
+        <p class="text-slate-600 dark:text-slate-400 mt-3 max-w-2xl mx-auto leading-relaxed">
+          I am interested in challenging AI engineering opportunities involving Agentic AI, Generative AI, enterprise AI frameworks, scalable AI systems, and technical innovation.
         </p>
-        
-    </footer>
 
-    <!-- JavaScript for Mobile Menu Toggle -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const mobileMenu = document.getElementById('mobile-menu');
-            const navList = document.getElementById('nav-list');
-            const navLinks = navList.querySelectorAll('a');
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 text-left">
+          <a href="mailto:pratheepanbernier1999@gmail.com" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark hover:border-cyan-500/50 transition-colors">
+            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Email</div>
+            <div class="text-sm font-medium text-slate-900 dark:text-white truncate">pratheepanbernier1999@gmail.com</div>
+          </a>
+          <a href="https://www.linkedin.com/in/pratheepan-bernier-77a748243/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark hover:border-cyan-500/50 transition-colors">
+            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">LinkedIn</div>
+            <div class="text-sm font-medium text-cyan-600 dark:text-cyan-400 truncate">https://www.linkedin.com/in/pratheepan-bernier-77a748243/</div>
+          </a>
+          <a href="https://github.com/PratheepanBernier" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark hover:border-cyan-500/50 transition-colors">
+            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">GitHub</div>
+            <div class="text-sm font-medium text-cyan-600 dark:text-cyan-400 truncate">https://github.com/PratheepanBernier</div>
+          </a>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark">
+            <div class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-1">Location</div>
+            <div class="text-sm font-medium text-slate-900 dark:text-white">Puducherry, India</div>
+          </div>
+        </div>
 
-            // Function to toggle the mobile menu visibility
-            mobileMenu.addEventListener('click', () => {
-                navList.classList.toggle('active');
-            });
+        <div class="mt-8">
+          <a href="https://flowcv.com/resume/1ku449lta7ad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm text-white bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 shadow-lg shadow-blue-600/20 transition-all">
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            // Close menu when a link is clicked (for smooth scrolling on mobile)
-            navLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    if (navList.classList.contains('active')) {
-                        navList.classList.remove('active');
-                    }
-                });
-            });
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 bg-white dark:bg-obsidian">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div>
+        <span class="font-semibold text-slate-900 dark:text-white">Pratheepan</span> &bull; AI/ML Engineer
+      </div>
+      <div class="font-mono text-xs text-cyan-600 dark:text-cyan-400">
+        Research. Architect. Build. Deliver.
+      </div>
+      <div>
+        &copy; <span id="current-year"></span> Pratheepan. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900 dark:bg-cyan-500 text-white shadow-lg opacity-0 pointer-events-none transition-all duration-300 hover:scale-105">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-cardDark p-6 sm:p-8 shadow-2xl modal-content">
+      <button type="button" id="close-modal-btn" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Dynamic copyright year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Theme switching with localStorage persistence
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      htmlEl.classList.remove('dark');
+    } else {
+      htmlEl.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOpenIcon = document.getElementById('menu-open-icon');
+    const menuCloseIcon = document.getElementById('menu-close-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuOpenIcon.classList.toggle('hidden', isHidden);
+      menuCloseIcon.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+      });
+    });
+
+    // Scroll reveal animation
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Active section nav highlighting & Back-to-top button
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const backToTopBtn = document.getElementById('back-to-top');
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      // Back to top visibility
+      if (scrollY > 400) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      // Active nav link
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 120;
+        if (scrollY >= top) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Technical Skills Data (No arbitrary percentages)
+    const skillGroups = [
+      {
+        title: 'Agentic AI & Generative AI',
+        level: 'Advanced',
+        items: ['Large Language Models', 'Agent Development Kits', 'AI Framework Development', 'Agent Orchestration', 'Tool Calling', 'Structured Inputs & Outputs', 'Prompt Engineering', 'Reflection Agents', 'Context Engineering', 'Memory Management', 'Multi-Agent Architecture', 'LangChain', 'RAG']
+      },
+      {
+        title: 'AI Governance & Security',
+        level: 'Proficient',
+        items: ['Guardrails', 'PII Redaction', 'Access Control', 'Content Moderation', 'Topic Restrictions', 'Keyword Restrictions', 'Encryption', 'Entitlement Enforcement']
+      },
+      {
+        title: 'Programming & Backend Engineering',
+        level: 'Advanced',
+        items: ['Python', 'FastAPI', 'REST APIs', 'Microservices', 'Asynchronous Processing', 'Backend Architecture', 'API Integration', 'JSON Schema', 'Structured Data Validation']
+      },
+      {
+        title: 'Machine Learning & Computer Vision',
+        level: 'Proficient',
+        items: ['PyTorch', 'YOLO', 'OpenCV', 'RASA NLU', 'Object Detection', 'Image Classification', 'Image Processing', 'Pose Estimation', 'Custom Model Training', 'Face Detection', 'Vehicle Tracking']
+      },
+      {
+        title: 'Data & Retrieval Engineering',
+        level: 'Proficient',
+        items: ['PostgreSQL', 'SQL', 'JSONB', 'Prompt-to-Query', 'Embeddings', 'Vector Databases', 'Knowledge Bases', 'Document Chunking', 'Hybrid Retrieval', 'Retrieval Optimization']
+      },
+      {
+        title: 'Infrastructure & Deployment',
+        level: 'Hands-on Experience',
+        items: ['Docker', 'Kubernetes', 'Jenkins', 'Kafka', 'Nginx', 'Valkey', 'Redis', 'Mem0', 'LiveKit', 'Git', 'CI/CD', 'Containerized Microservices']
+      },
+      {
+        title: 'Additional Tools',
+        level: 'Hands-on Experience',
+        items: ['Streamlit', 'Flutter', 'Claude', 'AI-assisted Development Tools']
+      },
+      {
+        title: 'Currently Exploring',
+        level: 'Currently Exploring',
+        items: ['Knowledge Graphs', 'Agent Skills', 'Advanced LLM Evaluation', 'Distributed AI Systems', 'Large-Scale AI Infrastructure', 'Model Optimization', 'Advanced AI Solution Architecture']
+      }
+    ];
+
+    const skillsGrid = document.getElementById('skills-grid');
+    skillsGrid.innerHTML = skillGroups.map(group => `
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark p-5">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <h3 class="font-bold text-slate-900 dark:text-white text-sm">${group.title}</h3>
+          <span class="shrink-0 px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">${group.level}</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${group.items.map(item => `<span class="px-2.5 py-1 rounded-md text-xs bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800">${item}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // POCs & Innovation Lab Data
+    const pocs = [
+      { title: 'Agentic Dashboard Builder – FMPro', category: 'Agentic AI', tags: ['Agentic AI', 'Rapid Prototyping'], desc: 'Collaborated with FMPro engineers to build an Agentic AI dashboard builder POC within approximately two days.' },
+      { title: 'Natural Language to SQL', category: 'Generative AI', tags: ['LangChain', 'Generative AI', 'SQL'], desc: 'Converts natural language questions into SQL queries. Featured in the Enterprise Minds AI demo platform.' },
+      { title: 'Image Classification', category: 'Computer Vision', tags: ['YOLO', 'OpenCV'], desc: 'Image classification capabilities featured in the organizational AI demonstration platform.' },
+      { title: 'Client-Specific AI Chatbots', category: 'NLP', tags: ['RAG', 'NLP', 'Multilingual'], desc: 'Customized RAG-based chatbot POCs tailored for Forum Mall, Sun Pharma, and Arabic-language client requirements.' },
+      { title: 'Face Attendance Management', category: 'Computer Vision', tags: ['Python', 'YOLO', 'OpenCV', 'Streamlit', 'FastAPI'], desc: 'Face-based attendance management POC supporting a Hyderabad government use case.' },
+      { title: 'Face Liveness Detection', category: 'Computer Vision', tags: ['Flutter', 'Computer Vision'], desc: 'Collaborated on a face liveness detection POC supporting an Aadhaar-related use case in Bengaluru.' },
+      { title: 'Drowsiness Detection', category: 'Computer Vision', tags: ['Computer Vision', 'Real-Time'], desc: 'Explored real-time drowsiness detection using live camera feeds and visual analysis.' },
+      { title: 'Facial Expression Detection', category: 'Computer Vision', tags: ['Computer Vision', 'Classification'], desc: 'Developed POCs for happiness and facial expression detection.' },
+      { title: 'Pose Estimation', category: 'Computer Vision', tags: ['Computer Vision', 'Pose Estimation'], desc: 'Explored real-time human pose estimation and visual analysis.' },
+      { title: 'Emoji Detection', category: 'Computer Vision', tags: ['Computer Vision', 'Demo'], desc: 'Developed computer vision-based emoji detection demonstrations.' },
+      { title: 'AI Email Content Extraction', category: 'Intelligent Automation', tags: ['Generative AI', 'Extraction'], desc: 'Extracted structured information from email content within ~1 week; presented to organizational leadership.' },
+      { title: 'Adani Group – Intelligent Parking Management', category: 'Computer Vision', tags: ['Vehicle Detection', 'Tracking'], desc: 'Computer vision POCs exploring vehicle detection and tracking for rapid client demonstrations.' },
+      { title: 'Adani Group – Airport Vehicle Tracking', category: 'Computer Vision', tags: ['Tracking', 'Operations'], desc: 'Vehicle tracking demonstrations contributing to multiple POCs within approximately one week.' },
+      { title: 'SRF – Bearing Defect Classification', category: 'Computer Vision', tags: ['OpenCV', 'Custom Training'], desc: 'Defect classification demonstrations exploring image classification and custom model training.' }
+    ];
+
+    const pocGrid = document.getElementById('poc-grid');
+    function renderPOCs(filter = 'All') {
+      const filtered = filter === 'All' ? pocs : pocs.filter(p => p.category === filter);
+      pocGrid.innerHTML = filtered.map(p => `
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-cardDark flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300">${p.category}</span>
+              <span class="text-[10px] font-mono text-slate-400">POC</span>
+            </div>
+            <h3 class="font-bold text-slate-900 dark:text-white text-sm mb-2">${p.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">${p.desc}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.tags.map(t => `<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    renderPOCs();
+
+    document.querySelectorAll('.poc-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.poc-filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-cyan-500', 'text-white');
+          b.classList.add('border', 'border-slate-200', 'dark:border-slate-700', 'bg-white', 'dark:bg-cardDark', 'text-slate-700', 'dark:text-slate-300');
         });
-    </script>
+        btn.classList.add('active', 'bg-cyan-500', 'text-white');
+        btn.classList.remove('border', 'border-slate-200', 'dark:border-slate-700', 'bg-white', 'dark:bg-cardDark', 'text-slate-700', 'dark:text-slate-300');
+        renderPOCs(btn.dataset.filter);
+      });
+    });
+
+    // Project Detail Modal Data
+    const projectDetails = {
+      autox: {
+        title: 'AutoX 2.0 – Major Technical Contributions',
+        subtitle: 'Enterprise Agentic AI Platform (April/May 2026 – Present)',
+        sections: [
+          {
+            heading: 'Prompt-to-Query',
+            items: ['Natural language-to-structured database query generation', 'Structured query planning & PostgreSQL/JSONB handling', 'Retrieval consistency & standardization of execution paths', 'Alignment of agent runtime and retrieval testing']
+          },
+          {
+            heading: 'Knowledge Base & RAG',
+            items: ['PDF, DOCX, and TXT ingestion workflows', 'Configurable chunking, embedding generation & vector DB integration', 'Background processing with Kafka integration', 'Large-document processing and retry mechanism investigation']
+          },
+          {
+            heading: 'Agent Memory & Voice Agents',
+            items: ['Persistent memory integration with Mem0 & Valkey infrastructure', 'Memory lifecycle management and troubleshooting', 'Voice agent integration support with multilingual capabilities', 'LiveKit-related deployment support and runtime troubleshooting']
+          },
+          {
+            heading: 'Enterprise Tool Gateway & Impact',
+            items: ['Entitlement Enforcement Policy & governed tool execution workflows', 'Independent ownership of three critical AI repositories', 'Reduced dependency on individual third-party AI frameworks', 'Approximately 95% on-time delivery during the latest appraisal period']
+          }
+        ]
+      },
+      tasc: {
+        title: 'TASC – AI-Powered Document Translation Engine',
+        subtitle: 'Production Deployment • AI Engineer',
+        sections: [
+          {
+            heading: 'Responsibilities',
+            items: ['Implemented critical AI and backend features', 'Developed LLM-powered multilingual translation workflows', 'Worked on format-preserving translation for PDF, DOCX, PPTX', 'Collaborated closely with Architect Sateesh Kumar Pillutla as the sole contributing engineer alongside him']
+          },
+          {
+            heading: 'Business Impact',
+            items: ['Successfully contributed to the Phase 1 production rollout', 'Received appreciation from the client and Enterprise Minds leadership', 'Product gained customer adoption and helped expand client customer base', 'Continued contributing (~5 months) during the Dec 2025 – Nov 2026 appraisal period']
+          }
+        ]
+      },
+      zignal: {
+        title: 'ZIGNAL – Computer Vision & Image Processing',
+        subtitle: 'Sole Engineer • More than 6 Months',
+        sections: [
+          {
+            heading: 'Responsibilities & Ownership',
+            items: ['Served as the sole engineer for more than six months', 'Developed computer vision and image processing pipelines using Python, YOLO, OpenCV, PyTorch', 'Built supporting FastAPI backend functionality', 'Presented weekly technical demonstrations directly to the client alongside the project manager']
+          }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('project-modal');
+    const modalBody = document.getElementById('modal-body');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    window.openProjectModal = function(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+      modalBody.innerHTML = `
+        <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white pr-8">${data.title}</h3>
+        <p class="text-sm font-mono text-cyan-600 dark:text-cyan-400 mt-1 mb-6">${data.subtitle}</p>
+        <div class="space-y-5">
+          ${data.sections.map(sec => `
+            <div>
+              <h4 class="text-sm font-semibold text-slate-900 dark:text-white mb-2">${sec.heading}</h4>
+              <ul class="space-y-1.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                ${sec.items.map(i => `<li>${i}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+  </script>
 </body>
 </html>
